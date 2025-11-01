@@ -1,0 +1,511 @@
+/* CSS Khusus untuk Pagination KWh Meter */
+/* File: public/css/pagination-kwh.css */
+
+/* Override default Bootstrap pagination */
+.kwh-page .pagination-wrapper {
+    background: linear-gradient(135deg, #fff9e6 0%, #fff3cd 100%);
+    border-top: 3px solid #ffc107;
+    padding: 25px;
+    border-radius: 0 0 20px 20px;
+    box-shadow: 0 4px 20px rgba(255, 193, 7, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.kwh-page .pagination-wrapper::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100%;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="%23ffc107" opacity="0.05"/><circle cx="75" cy="75" r="1" fill="%23ff8f00" opacity="0.05"/><circle cx="75" cy="25" r="1" fill="%23ffc107" opacity="0.03"/><circle cx="25" cy="75" r="1" fill="%23ff8f00" opacity="0.03"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+    pointer-events: none;
+}
+
+.kwh-page .pagination-info {
+    color: #856404;
+    font-size: 0.95rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+.kwh-page .pagination-info i {
+    color: #ff8f00;
+    font-size: 1.1rem;
+}
+
+.kwh-page .pagination-info strong {
+    color: #495057;
+    font-weight: 700;
+    padding: 2px 6px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 4px;
+    margin: 0 2px;
+}
+
+.kwh-page .pagination-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+/* Main pagination styling */
+.kwh-page .pagination {
+    margin: 0;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(255, 193, 7, 0.15),
+        0 4px 10px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    border: 2px solid #fff2cc;
+    position: relative;
+}
+
+.kwh-page .pagination::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #ffc107, #ff8f00, #ffc107);
+    animation: shimmer 2s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+    0%,
+    100% {
+        opacity: 0.5;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+.kwh-page .pagination .page-item {
+    margin: 0;
+    position: relative;
+}
+
+.kwh-page .pagination .page-link {
+    border: none;
+    padding: 14px 18px;
+    color: #495057;
+    background: white;
+    font-weight: 600;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    min-width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    z-index: 1;
+}
+
+.kwh-page .pagination .page-item:not(:last-child) .page-link {
+    border-right: 1px solid #fff2cc;
+}
+
+/* Hover effects */
+.kwh-page .pagination .page-link:hover {
+    background: linear-gradient(135deg, #ffc107 0%, #ff8f00 100%);
+    color: #000;
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 20px rgba(255, 193, 7, 0.4),
+        0 4px 10px rgba(0, 0, 0, 0.15);
+    z-index: 3;
+    font-weight: 700;
+}
+
+.kwh-page .pagination .page-link:hover::before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #ffc107, #ff8f00);
+    border-radius: inherit;
+    z-index: -1;
+}
+
+/* Active page styling */
+.kwh-page .pagination .page-item.active .page-link {
+    background: linear-gradient(135deg, #ff8f00 0%, #e65100 100%);
+    color: white;
+    font-weight: 700;
+    box-shadow: 0 6px 15px rgba(255, 143, 0, 0.4),
+        inset 0 2px 4px rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+    position: relative;
+}
+
+.kwh-page .pagination .page-item.active .page-link::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px;
+    height: 6px;
+    background: #e65100;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(230, 81, 0, 0.8);
+}
+
+/* Disabled state */
+.kwh-page .pagination .page-item.disabled .page-link {
+    color: #adb5bd;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.kwh-page .pagination .page-item.disabled .page-link:hover {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    color: #adb5bd;
+    transform: none;
+    box-shadow: none;
+}
+
+/* First and last page special styling */
+.kwh-page .pagination .page-item:first-child .page-link {
+    border-radius: 15px 0 0 15px;
+    font-weight: 700;
+    padding-left: 20px;
+}
+
+.kwh-page .pagination .page-item:last-child .page-link {
+    border-radius: 0 15px 15px 0;
+    font-weight: 700;
+    padding-right: 20px;
+}
+
+.kwh-page .pagination .page-item:first-child .page-link:hover,
+.kwh-page .pagination .page-item:last-child .page-link:hover {
+    background: linear-gradient(135deg, #e65100 0%, #d84315 100%);
+    color: white;
+}
+
+/* Current page indicator */
+.kwh-page .current-page-indicator {
+    margin-top: 12px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: #856404;
+    font-weight: 500;
+}
+
+.kwh-page .current-page-indicator i {
+    color: #ff8f00;
+}
+
+/* Page jump functionality */
+.kwh-page .page-jump-container {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 193, 7, 0.2);
+    text-align: center;
+}
+
+.kwh-page .page-jump-container input {
+    border: 2px solid #fff2cc;
+    border-radius: 8px;
+    padding: 6px 12px;
+    text-align: center;
+    font-weight: 600;
+    color: #495057;
+    background: rgba(255, 255, 255, 0.9);
+    transition: all 0.3s ease;
+}
+
+.kwh-page .page-jump-container input:focus {
+    outline: none;
+    border-color: #ffc107;
+    box-shadow: 0 0 0 3px rgba(255, 193, 7, 0.25);
+    background: white;
+}
+
+.kwh-page .page-jump-container button {
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.kwh-page .page-jump-container button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(255, 193, 7, 0.3);
+}
+
+/* Mobile responsive design */
+@media (max-width: 768px) {
+    .kwh-page .pagination-wrapper {
+        padding: 20px 15px;
+        border-radius: 0 0 15px 15px;
+    }
+
+    .kwh-page .pagination-info {
+        font-size: 0.8rem;
+        text-align: center;
+        justify-content: center;
+        margin-bottom: 15px;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .kwh-page .pagination {
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(255, 193, 7, 0.2);
+    }
+
+    .kwh-page .pagination .page-link {
+        padding: 10px 14px;
+        font-size: 0.9rem;
+        min-width: 40px;
+        height: 40px;
+    }
+
+    .kwh-page .pagination .page-item:first-child .page-link,
+    .kwh-page .pagination .page-item:last-child .page-link {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .kwh-page .pagination .page-item:first-child .page-link {
+        border-radius: 12px 0 0 12px;
+    }
+
+    .kwh-page .pagination .page-item:last-child .page-link {
+        border-radius: 0 12px 12px 0;
+    }
+
+    /* Hide middle page numbers on small screens */
+    .kwh-page
+        .pagination
+        .page-item:not(.active):not(:first-child):not(:last-child):not(
+            :nth-child(2)
+        ):not(:nth-last-child(2)) {
+        display: none;
+    }
+
+    /* Show ellipsis for hidden pages */
+    .kwh-page .pagination .page-item:nth-child(3):not(.active)::before {
+        content: "...";
+        position: absolute;
+        left: -15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #6c757d;
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .kwh-page .pagination-wrapper {
+        padding: 15px 10px;
+    }
+
+    .kwh-page .pagination .page-link {
+        padding: 8px 10px;
+        font-size: 0.8rem;
+        min-width: 36px;
+        height: 36px;
+    }
+
+    .kwh-page .pagination-info {
+        font-size: 0.75rem;
+    }
+
+    .kwh-page .page-jump-container {
+        margin-top: 10px;
+        padding-top: 10px;
+    }
+
+    .kwh-page .page-jump-container input {
+        width: 60px;
+        padding: 4px 8px;
+        font-size: 0.8rem;
+    }
+
+    /* Show only active, prev, and next on very small screens */
+    .kwh-page
+        .pagination
+        .page-item:not(.active):not(:first-child):not(:last-child) {
+        display: none;
+    }
+}
+
+/* Loading states */
+.kwh-page .pagination-loading .page-link {
+    opacity: 0.6;
+    pointer-events: none;
+    position: relative;
+}
+
+.kwh-page .pagination-loading .page-link::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 16px;
+    height: 16px;
+    margin: -8px 0 0 -8px;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid #ffc107;
+    border-radius: 50%;
+    animation: pagination-loading-spin 1s linear infinite;
+}
+
+@keyframes pagination-loading-spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Accessibility improvements */
+.kwh-page .pagination .page-link:focus {
+    outline: 3px solid rgba(255, 193, 7, 0.5);
+    outline-offset: 2px;
+    z-index: 4;
+}
+
+.kwh-page .pagination .page-item.disabled .page-link:focus {
+    outline: 3px solid rgba(173, 181, 189, 0.5);
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .kwh-page .pagination {
+        border: 3px solid #000;
+    }
+
+    .kwh-page .pagination .page-link {
+        border-right: 2px solid #000;
+        color: #000;
+    }
+
+    .kwh-page .pagination .page-link:hover {
+        background: #000;
+        color: #fff;
+    }
+
+    .kwh-page .pagination .page-item.active .page-link {
+        background: #000;
+        color: #fff;
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    .kwh-page .pagination .page-link {
+        transition: none;
+    }
+
+    .kwh-page .pagination .page-link:hover {
+        transform: none;
+    }
+
+    .kwh-page .pagination .page-item.active .page-link {
+        transform: none;
+    }
+
+    .kwh-page .pagination::before {
+        animation: none;
+    }
+}
+
+/* Print styles */
+@media print {
+    .kwh-page .pagination-wrapper {
+        display: none;
+    }
+}
+
+/* Dark mode support (jika diperlukan) */
+@media (prefers-color-scheme: dark) {
+    .kwh-page .pagination-wrapper {
+        background: linear-gradient(135deg, #2d2d30 0%, #393939 100%);
+        border-top-color: #ffc107;
+    }
+
+    .kwh-page .pagination {
+        background: #1e1e1e;
+        border-color: #404040;
+    }
+
+    .kwh-page .pagination .page-link {
+        background: #1e1e1e;
+        color: #ffffff;
+        border-right-color: #404040;
+    }
+
+    .kwh-page .pagination .page-link:hover {
+        background: linear-gradient(135deg, #ffc107 0%, #ff8f00 100%);
+        color: #000;
+    }
+
+    .kwh-page .pagination-info {
+        color: #cccccc;
+    }
+
+    .kwh-page .pagination-info strong {
+        background: rgba(255, 255, 255, 0.1);
+        color: #ffffff;
+    }
+}
+
+/* Animation untuk smooth page transitions */
+.kwh-page .table-responsive {
+    transition: opacity 0.3s ease;
+}
+
+.kwh-page .table-responsive.loading {
+    opacity: 0.6;
+}
+
+/* Enhanced focus indicators untuk keyboard navigation */
+.kwh-page .pagination .page-link:focus-visible {
+    outline: 3px solid #ffc107;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 6px rgba(255, 193, 7, 0.2);
+}
+
+/* Styling untuk page numbers yang sangat panjang */
+.kwh-page .pagination .page-link {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 60px;
+}
+
+/* Custom scrollbar untuk pagination yang overflow */
+.kwh-page .pagination-controls::-webkit-scrollbar {
+    height: 4px;
+}
+
+.kwh-page .pagination-controls::-webkit-scrollbar-track {
+    background: rgba(255, 193, 7, 0.1);
+    border-radius: 2px;
+}
+
+.kwh-page .pagination-controls::-webkit-scrollbar-thumb {
+    background: rgba(255, 193, 7, 0.5);
+    border-radius: 2px;
+}
+
+.kwh-page .pagination-controls::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 193, 7, 0.8);
+}

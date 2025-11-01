@@ -1,0 +1,320 @@
+/* Custom Pagination Styles untuk SIG PJU & KWh Meter */
+/* File: public/css/custom-pagination.css */
+
+.pagination-wrapper {
+    background: #f8f9fa;
+    border-top: 1px solid #e9ecef;
+    padding: 20px 25px;
+    border-radius: 0 0 15px 15px;
+    margin: 0;
+}
+
+.pagination-info {
+    color: #6c757d;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    margin-bottom: 0;
+}
+
+.pagination-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Base Pagination Styles */
+.pagination {
+    margin: 0;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    display: flex;
+    list-style: none;
+    padding: 0;
+}
+
+.pagination .page-item {
+    margin: 0;
+    display: flex;
+}
+
+.pagination .page-link {
+    border: none;
+    padding: 12px 16px;
+    color: #495057;
+    background: white;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    position: relative;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    height: 44px;
+}
+
+.pagination .page-item:not(:last-child) .page-link {
+    border-right: 1px solid #e9ecef;
+}
+
+.pagination .page-link:hover {
+    background: #667eea;
+    color: white;
+    z-index: 2;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(102, 126, 234, 0.3);
+}
+
+.pagination .page-item.active .page-link {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 2px 4px rgba(102, 126, 234, 0.3);
+    z-index: 1;
+}
+
+.pagination .page-item.disabled .page-link {
+    color: #adb5bd;
+    background: #f8f9fa;
+    cursor: not-allowed;
+}
+
+.pagination .page-item.disabled .page-link:hover {
+    background: #f8f9fa;
+    color: #adb5bd;
+    transform: none;
+    box-shadow: none;
+}
+
+.pagination .page-item:first-child .page-link {
+    border-radius: 10px 0 0 10px;
+}
+
+.pagination .page-item:last-child .page-link {
+    border-radius: 0 10px 10px 0;
+}
+
+/* Special styling for Previous/Next buttons */
+.pagination .page-item:first-child .page-link,
+.pagination .page-item:last-child .page-link {
+    font-weight: 600;
+    padding: 12px 20px;
+}
+
+.pagination .page-item:first-child .page-link:hover,
+.pagination .page-item:last-child .page-link:hover {
+    background: #28a745;
+    color: white;
+}
+
+/* Pagination untuk tema KWh Meter (Kuning) */
+.kwh-pagination .pagination .page-link:hover {
+    background: #ffc107;
+    color: #000;
+}
+
+.kwh-pagination .pagination .page-item.active .page-link {
+    background: linear-gradient(135deg, #ffc107 0%, #ff8f00 100%);
+    color: #000;
+}
+
+.kwh-pagination .pagination .page-item:first-child .page-link:hover,
+.kwh-pagination .pagination .page-item:last-child .page-link:hover {
+    background: #ff8f00;
+    color: white;
+}
+
+/* Pagination untuk tema PJU (Hijau) */
+.pju-pagination .pagination .page-link:hover {
+    background: #28a745;
+    color: white;
+}
+
+.pju-pagination .pagination .page-item.active .page-link {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    color: white;
+}
+
+/* Pagination Numbers Enhancement */
+.pagination .page-link[aria-label*="Page"] {
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Loading State untuk Pagination */
+.pagination-loading {
+    opacity: 0.6;
+    pointer-events: none;
+    position: relative;
+}
+
+.pagination-loading::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid #667eea;
+    border-radius: 50%;
+    animation: pagination-spin 1s linear infinite;
+}
+
+@keyframes pagination-spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Mobile Responsive Pagination */
+@media (max-width: 768px) {
+    .pagination-wrapper {
+        padding: 15px 20px;
+    }
+
+    .pagination-wrapper .row {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .pagination-info {
+        font-size: 0.8rem;
+        text-align: center;
+        justify-content: center;
+    }
+
+    .pagination .page-link {
+        padding: 8px 12px;
+        font-size: 0.85rem;
+        min-width: 36px;
+        height: 36px;
+    }
+
+    .pagination .page-item:first-child .page-link,
+    .pagination .page-item:last-child .page-link {
+        padding: 8px 16px;
+    }
+
+    /* Hide some page numbers on mobile */
+    .pagination
+        .page-item:not(.active):not(:first-child):not(:last-child):not(
+            :nth-child(2)
+        ):not(:nth-last-child(2)) {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .pagination .page-link {
+        padding: 6px 10px;
+        font-size: 0.8rem;
+        min-width: 32px;
+        height: 32px;
+    }
+
+    .pagination .page-item:first-child .page-link,
+    .pagination .page-item:last-child .page-link {
+        padding: 6px 12px;
+    }
+}
+
+/* Accessibility Improvements */
+.pagination .page-link:focus {
+    outline: 2px solid #667eea;
+    outline-offset: 2px;
+    z-index: 3;
+}
+
+.pagination .page-item.disabled .page-link:focus {
+    outline: 2px solid #adb5bd;
+}
+
+/* Custom page info text styling */
+.pagination-info strong {
+    color: #495057;
+    font-weight: 600;
+}
+
+.pagination-info i {
+    color: #667eea;
+}
+
+/* Enhanced hover effects */
+.pagination .page-link {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.pagination .page-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.pagination .page-item.active .page-link {
+    transform: translateY(-1px);
+}
+
+/* Custom ellipsis styling */
+.pagination .page-item .page-link[aria-label="..."] {
+    cursor: default;
+    background: transparent;
+    color: #6c757d;
+}
+
+.pagination .page-item .page-link[aria-label="..."]:hover {
+    background: transparent;
+    color: #6c757d;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Results per page selector (jika digunakan) */
+.pagination-per-page {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+
+.pagination-per-page select {
+    border: 1px solid #e9ecef;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 0.85rem;
+    background: white;
+}
+
+.pagination-per-page select:focus {
+    outline: 2px solid #667eea;
+    border-color: #667eea;
+}
+
+/* Smooth transitions untuk semua elemen pagination */
+* {
+    box-sizing: border-box;
+}
+
+.pagination-wrapper * {
+    transition: all 0.2s ease;
+}
+
+/* Fix untuk Bootstrap conflicts */
+.pagination .page-item .page-link {
+    border-radius: 0 !important;
+}
+
+.pagination .page-item:first-child .page-link {
+    border-radius: 10px 0 0 10px !important;
+}
+
+.pagination .page-item:last-child .page-link {
+    border-radius: 0 10px 10px 0 !important;
+}
